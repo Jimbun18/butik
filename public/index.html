@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Griya Abbiyu - Manajemen Butik</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="auth-container">
+        <div class="login-box">
+            <h2>Griya Abbiyu</h2>
+            <p>By Reny Andry</p>
+            <p>Sistem Manajemen Butik</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" value="admin@griya.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" value="123456" required>
+                </div>
+                <button type="submit" class="btn-login">Masuk</button>
+                <p id="login-error" class="error-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-store"></i> Griya Abbiyu</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" id="nav-dashboard" class="nav-link active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    
+                    <li class="group-label">PESANAN CUSTOM</li>
+                    <li><a href="#" id="nav-input-pesanan" class="nav-link"><i class="fas fa-plus-circle"></i> Input Pesanan</a></li>
+                    <li><a href="#" id="nav-pesanan-aktif" class="nav-link"><i class="fas fa-clock"></i> Pesanan Aktif</a></li>
+                    <li><a href="#" id="nav-riwayat-pesanan" class="nav-link"><i class="fas fa-history"></i> Riwayat Custom</a></li>
+                    
+                    <li class="group-label">STOK BARANG JADI</li>
+                    <li><a href="#" id="nav-stok-barang" class="nav-link"><i class="fas fa-boxes"></i> Data Stok</a></li>
+                    <li><a href="#" id="nav-riwayat-penjualan" class="nav-link"><i class="fas fa-shopping-bag"></i> Riwayat Penjualan</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-button" class="nav-link-logout"><i class="fas fa-sign-out-alt"></i> Keluar</a>
+            </div>
+        </aside>
+
+        <main id="main-content"></main>
+    </div>
+
+    <div id="pesanan-detail-modal" class="modal-backdrop">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3 id="modal-title-detail">Detail Pesanan</h3>
+                <button id="modal-close-btn-detail" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>1. Data Pelanggan</h4>
+                <div class="detail-group"><label>Nama:</label> <span id="detail-nama"></span></div>
+                <div class="detail-group"><label>No. HP:</label> <span id="detail-hp"></span></div>
+                <div class="detail-group"><label>Alamat:</label> <span id="detail-alamat"></span></div>
+
+                <h4 class="detail-section">2. Detail Pesanan</h4>
+                <div class="detail-group"><label>Jenis Desain:</label> <span id="detail-desain"></span></div>
+                <div class="detail-group"><label>Harga:</label> <span id="detail-harga"></span></div>
+                <div class="detail-group"><label>Status:</label> <span id="detail-status"></span></div>
+                <div class="detail-group"><label>Catatan:</label> <span id="detail-catatan"></span></div>
+
+                <h4 class="detail-section">3. Ukuran (cm)</h4>
+                <div class="detail-grid">
+                    <div class="detail-group"><label>Lingkar Leher:</label> <span id="detail-uk-lingkar_leher"></span></div>
+                    <div class="detail-group"><label>Lebar Bahu:</label> <span id="detail-uk-lebar_bahu"></span></div>
+                    <div class="detail-group"><label>Lebar Muka/Panjang Muka:</label> <span id="detail-uk-lebar_panjang_muka"></span></div>
+                    <div class="detail-group"><label>Tinggi Dada:</label> <span id="detail-uk-tinggi_dada"></span></div>
+                    <div class="detail-group"><label>Jarak Dada:</label> <span id="detail-uk-jarak_dada"></span></div>
+                    <div class="detail-group"><label>Lingkar Badan 1:</label> <span id="detail-uk-lingkar_badan1"></span></div>
+                    <div class="detail-group"><label>Lingkar Badan 2:</label> <span id="detail-uk-lingkar_badan2"></span></div>
+                    <div class="detail-group"><label>Lingkar Badan 3:</label> <span id="detail-uk-lingkar_badan3"></span></div>
+                    <div class="detail-group"><label>Lingkar Pinggang:</label> <span id="detail-uk-lingkar_pinggang"></span></div>
+                    <div class="detail-group"><label>Lingkar Panggul:</label> <span id="detail-uk-lingkar_panggul"></span></div>
+                    <div class="detail-group"><label>Tinggi Panggul:</label> <span id="detail-uk-tinggi_panggul"></span></div>
+                    <div class="detail-group"><label>Pangkal Lengan:</label> <span id="detail-uk-pangkal_lengan"></span></div>
+                    <div class="detail-group"><label>Panjang Lengan:</label> <span id="detail-uk-panjang_lengan"></span></div>
+                    <div class="detail-group"><label>Lebar Bawah Lengan:</label> <span id="detail-uk-lebar_bawah_lengan"></span></div>
+                    <div class="detail-group"><label>Panjang Baju 1:</label> <span id="detail-uk-panjang_baju1"></span></div>
+                    <div class="detail-group"><label>Panjang Baju 2:</label> <span id="detail-uk-panjang_baju2"></span></div>
+                    <div class="detail-group"><label>Panjang Baju 3:</label> <span id="detail-uk-panjang_baju3"></span></div>
+                    <div class="detail-group"><label>Panjang Rok:</label> <span id="detail-uk-panjang_rok"></span></div>
+                    <div class="detail-group"><label>Panjang Gaun:</label> <span id="detail-uk-panjang_gaun"></span></div>
+                    <div class="detail-group"><label>Lingkar Pinggang Celana:</label> <span id="detail-uk-lingkar_pinggang_celana"></span></div>
+                    <div class="detail-group"><label>Pesak:</label> <span id="detail-uk-pesak"></span></div>
+                    <div class="detail-group"><label>Paha:</label> <span id="detail-uk-paha"></span></div>
+                    <div class="detail-group"><label>Lutut:</label> <span id="detail-uk-lutut"></span></div>
+                    <div class="detail-group"><label>Kaki:</label> <span id="detail-uk-kaki"></span></div>
+                    <div class="detail-group"><label>Panjang Celana:</label> <span id="detail-uk-panjang_celana"></span></div>
+                    <div class="detail-group"><label>Lingkar Kepala:</label> <span id="detail-uk-lingkar_kepala"></span></div>
+                    <div class="detail-group"><label>Ukuran Sepatu:</label> <span id="detail-uk-ukuran_sepatu"></span></div>
+                    <div class="detail-group"><label>Tinggi Badan:</label> <span id="detail-uk-tinggi_badan"></span></div>
+                    <div class="detail-group"><label>Berat Badan:</label> <span id="detail-uk-berat_badan"></span></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-print-nota-custom" class="btn-primary btn-print">
+                    <i class="fas fa-print"></i> Cetak Nota
+                </button>
+                <button id="modal-cancel-btn-detail" class="btn-secondary">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="stok-detail-modal" class="modal-backdrop">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3 id="modal-title-stok-detail">Detail Stok Barang</h3>
+                <button id="modal-close-btn-stok-detail" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4 class="detail-section">1. Detail Barang</h4>
+                <div class="detail-group"><label>Nama Desain:</label> <span id="stok-detail-nama"></span></div>
+                <div class="detail-group"><label>Jenis Desain:</label> <span id="stok-detail-jenis"></span></div>
+                <div class="detail-group"><label>Harga Jual:</label> <span id="stok-detail-harga-jual"></span></div>
+
+                <h4 class="detail-section">2. Ukuran (cm)</h4>
+                <div class="detail-grid">
+                    <div class="detail-group"><label>Lingkar Leher:</label> <span id="stok-detail-uk-lingkar_leher"></span></div>
+                    <div class="detail-group"><label>Panjang Gaun:</label> <span id="stok-detail-uk-panjang_gaun"></span></div>
+                </div>
+
+                <h4 class="detail-section">3. Rincian HPP</h4>
+                <div class="hpp-table-container view-only">
+                    <table class="hpp-table">
+                        <thead><tr><th>Nama Barang</th><th>Harga</th><th>Consumption</th><th>Total Biaya</th></tr></thead>
+                        <tbody id="stok-detail-hpp-body"></tbody>
+                    </table>
+                </div>
+                <div class="hpp-total-container mt-2">
+                    <h3>TOTAL HPP</h3>
+                    <span id="stok-detail-hpp-total">Rp 0</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-cancel-btn-stok-detail" class="btn-secondary">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="jual-modal" class="modal-backdrop">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h3><i class="fas fa-shopping-cart"></i> Form Penjualan</h3>
+                <button id="modal-close-btn-jual" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-jual">
+                    <input type="hidden" id="jual-stok-id">
+                    
+                    <div class="form-group bg-readonly" >
+                        <label for="jual-nama-barang">Barang yang dijual</label>
+                        <input type="text" id="jual-nama-barang" readonly >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jual-nama-pembeli">Nama Pembeli</label>
+                        <input type="text" id="jual-nama-pembeli" required placeholder="Masukkan nama pembeli">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jual-hp-pembeli">No. HP</label>
+                        <input type="tel" id="jual-hp-pembeli" placeholder="08xxx">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jual-alamat-pembeli">Alamat</label>
+                        <textarea id="jual-alamat-pembeli" placeholder="Alamat pembeli"></textarea>
+                    </div>
+
+                    <div ></div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="jual-harga-akhir">Harga Jual (Rp)</label>
+                            <input type="number" id="jual-harga-akhir" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jual-uang-muka">Uang Muka / DP (Rp)</label>
+                            <input type="number" id="jual-uang-muka" value="0">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-proses-jual" class="btn-primary btn-jual" form="form-jual">
+                    <i class="fas fa-check"></i> Proses Jual & Cetak
+                </button>
+                <button id="modal-cancel-btn-jual" class="btn-secondary">Batal</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-storage-compat.js"></script>
+    
+    
+    <script src="app.js"></script>
+
+</body>
+</html>
